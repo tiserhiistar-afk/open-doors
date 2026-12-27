@@ -1,0 +1,41 @@
+[Unit]
+Description=Open Doors, shows which ports are open and who can reach them
+After=network.target
+StartLimitBurst=5
+StartLimitIntervalSec=60
+
+[Service]
+Type=simple
+User=open-doors
+Group=open-doors
+WorkingDirectory=/usr/local/open-doors
+ExecStart=/usr/local/open-doors/bin/open-doors
+EnvironmentFile=-/usr/local/open-doors/open-doors.env
+TimeoutStartSec=30
+TimeoutStopSec=10
+
+# The service may write to its own two folders and to the socket folder, nowhere else.
+ProtectSystem=strict
+ReadWritePaths=/usr/local/open-doors/data /usr/local/open-doors/logs /var/api
+ProtectHome=true
+PrivateDevices=true
+NoNewPrivileges=true
+CapabilityBoundingSet=
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+RestrictRealtime=true
+RestrictSUIDSGID=true
+RestrictNamespaces=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+RemoveIPC=true
+SystemCallArchitectures=native
+
+LimitNOFILE=65536
+MemoryMax=128M
+CPUQuota=50%
+
+[Install]
+WantedBy=multi-user.target

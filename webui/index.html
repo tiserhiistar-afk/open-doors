@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Open Doors</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./styles.css?v=@VERSION@">
+<script src="./words.js?v=@VERSION@" defer></script>
+<script src="./judge.js?v=@VERSION@" defer></script>
+<script src="./qr.js?v=@VERSION@" defer></script>
+<script src="./scene.js?v=@VERSION@" defer></script>
+<script src="./app.js?v=@VERSION@" defer></script>
+</head>
+<body>
+<header class="top">
+  <strong>Open Doors</strong>
+  <nav>
+    <button id="exampleButton"></button>
+    <select id="lang"></select>
+  </nav>
+</header>
+<p id="example" class="banner" data-w="exampleBanner" hidden></p>
+
+<main id="main">
+  <section class="answer" aria-live="polite">
+    <h1 id="headline">&nbsp;</h1>
+    <p id="sub"></p>
+  </section>
+
+  <section class="zone street">
+    <h2 data-w="streetTitle"></h2><p data-w="streetText"></p>
+    <div class="row" id="street"></div>
+  </section>
+  <section class="zone yard">
+    <h2 data-w="yardTitle"></h2><p data-w="yardText"></p>
+    <div class="row" id="yard"></div>
+  </section>
+  <section class="zone inside">
+    <h2 data-w="insideTitle"></h2><p data-w="insideText"></p>
+    <div class="row" id="inside"></div>
+  </section>
+
+  <section class="two">
+    <div>
+      <h2 data-w="routerTitle"></h2>
+      <div id="router"></div>
+      <p><button id="askRouter" data-w="askAgain"></button></p>
+    </div>
+    <div>
+      <h2 data-w="logTitle"></h2>
+      <ul id="log"></ul>
+    </div>
+  </section>
+  <p class="about" id="about"></p>
+</main>
+
+<main id="blocked" class="blocked" hidden>
+  <h1 id="blockedTitle"></h1>
+  <p id="blockedText"></p>
+  <button id="blockedButton"></button>
+</main>
+
+<dialog id="door">
+  <div class="split">
+    <div id="doorPicture"></div>
+    <div>
+      <h2 id="doorName" tabindex="-1" autofocus></h2>
+      <p id="doorKind" class="soft"></p>
+      <p id="doorWhy"></p>
+    </div>
+  </div>
+  <table id="doorFacts"></table>
+  <div id="test" hidden>
+    <p id="testText"></p>
+    <div id="testCode"></div>
+    <p id="testState" aria-live="polite"></p>
+  </div>
+  <p class="bar"><label class="check"><input type="checkbox" id="known"><span data-w="known"></span></label><span class="grow"></span><button id="testButton" data-w="testButton"></button><button id="closeDoor" class="strong" data-w="done"></button></p>
+</dialog>
+</body>
+</html>

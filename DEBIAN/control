@@ -1,0 +1,11 @@
+Package: open-doors
+Version: @VERSION@
+Architecture: @ARCH@
+Section: Utilities
+Priority: optional
+Homepage: @REPO@
+Maintainer: @MAINTAINER@
+Description: Shows which ports of the NAS are open and who can reach them
+ Lists all open ports in plain words, reads the list of port forwards from
+ the router, notices visitors from the internet and says which doors should
+ be closed. It changes nothing.
